@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Orejita Sexy · Directorio Premium de Acompañantes de Lujo · RD</title>
+<meta name="description" content="Orejita Sexy - Plataforma premium de directorio de modelaje independiente y acompañantes de lujo en República Dominicana. Verificación 18+." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-theme="dark">
+
+<!-- ============ AGE GATE ============ -->
+<div id="ageGate" class="age-gate">
+  <div class="age-card">
+    <div class="age-logo">Orejita<span>Sexy</span></div>
+    <h1>Acceso exclusivo · 18+</h1>
+    <p class="age-sub">Este sitio contiene contenido para adultos y está reservado únicamente para mayores de edad. Al continuar confirmas que tienes 18 años o más y aceptas nuestros Términos y Política de Privacidad.</p>
+    <div class="age-btns">
+      <button id="ageYes" class="btn-age yes">✓ Tengo 18+ años</button>
+      <button id="ageNo" class="btn-age no">✕ Tengo menos de 18</button>
+    </div>
+    <p class="age-foot">República Dominicana · Directorio de compañía premium</p>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Orejita<span>Sexy</span></a>
+    <nav class="nav-links">
+      <a href="#perfiles">Perfiles</a>
+      <a href="#planes">Planes</a>
+      <a href="#verificacion">Verificación</a>
+      <a href="#admin">Agencia</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="ghost" id="loginBtn">Iniciar sesión</button>
+      <button class="solid" id="registerBtn">Soy modelo</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="eyebrow">REPÚBLICA DOMINICANA · LUJO & DISCRECIÓN</span>
+      <h1 class="hero-title">El directorio más <em>exclusivo</em><br/>de acompañantes de lujo</h1>
+      <p class="hero-sub">Perfiles verificados, disponibilidad en vivo y una experiencia inmersiva pensada para el máximo nivel. 100% gratis para explorar.</p>
+      <div class="hero-search">
+        <input id="heroSearch" type="text" placeholder="🔎 Busca por nombre, zona o servicio…" />
+        <button id="heroSearchBtn">Explorar</button>
+      </div>
+      <div class="hero-stats">
+        <div><b id="statCount">—</b><span>Modelos activas</span></div>
+        <div><b id="statVerified">—</b><span>Verificadas</span></div>
+        <div><b>24/7</b><span>Disponibilidad</span></div>
+      </div>
+    </div>
+    <div class="hero-float">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb3"></div>
+    </div>
+  </section>
+
+  <!-- ============ STORIES ============ -->
+  <section class="stories-wrap">
+    <h2 class="sec-title">Estado en vivo <span>· Historias</span></h2>
+    <div class="stories" id="stories"></div>
+  </section>
+
+  <!-- ============ FILTROS + PERFILES ============ -->
+  <section class="profiles" id="perfiles">
+    <div class="profiles-head">
+      <h2 class="sec-title left">Directorio <span>· <b id="resultCount">0</b> perfiles</span></h2>
+      <div class="filters">
+        <button class="chip active" data-filter="all">Todas</button>
+        <button class="chip" data-filter="available">● Disponible ahora</button>
+        <button class="chip" data-filter="verified">✔ Verificadas</button>
+        <button class="chip" data-filter="boosted">★ Destacadas</button>
+        <select id="sortBy">
+          <option value="boosted">Orden: Destacadas</option>
+          <option value="rating">Mejor valoradas</option>
+          <option value="rate_asc">Tarifa: menor</option>
+          <option value="rate_desc">Tarifa: mayor</option>
+          <option value="age_asc">Edad: menor</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="emptyMsg" hidden>Sin resultados para este filtro. Prueba con “Todas”.</p>
+  </section>
+
+  <!-- ============ PLANES ============ -->
+  <section class="plans" id="planes">
+    <h2 class="sec-title center">Planes para modelos <span>· Suscríbete y publica</span></h2>
+    <p class="sec-desc">Suscripción dinámica gestionada desde el Panel de Agencia. Pagos por tarjeta (Stripe/PayPal) o transferencia bancaria.</p>
+    <div class="plan-grid" id="planGrid"></div>
+  </section>
+
+  <!-- ============ VERIFICACION ============ -->
+  <section class="verify" id="verificacion">
+    <div class="verify-card">
+      <div class="verify-badge">✔</div>
+      <h2>Verificación de identidad (KYC)</h2>
+      <p>Las modelos con insignia <b>Verificada</b> suben en el posicionamiento y generan mayor confianza. El proceso es en 3 pasos y 100% confidencial.</p>
+      <ol class="verify-steps">
+        <li><b>1.</b> Documento oficial (cédula/pasaporte)</li>
+        <li><b>2.</b> Selfie sosteniendo un código en tiempo real</li>
+        <li><b>3.</b> Revisión humana por el equipo de agencia → insignia ✔</li>
+      </ol>
+      <button class="solid" id="startKycBtn" style="margin-top:18px">Iniciar verificación</button>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN / AGENCIA ============ -->
+  <section class="admin" id="admin">
+    <h2 class="sec-title center">Panel de Agencia <span>· Backoffice</span></h2>
+    <div class="admin-grid">
+      <div class="admin-stat"><b>Ingresos</b><span id="admRevenue">$0</span></div>
+      <div class="admin-stat"><b>Suscripciones activas</b><span id="admSubs">0</span></div>
+      <div class="admin-stat"><b>Perfiles por verificar</b><span id="admPending">0</span></div>
+      <div class="admin-stat"><b>Nuevos registros</b><span id="admNew">0</span></div>
+    </div>
+    <div class="admin-feats">
+      <span>✓ Gestión de planes</span><span>✓ Suspensión / baneo</span><span>✓ Banners</span><span>✓ Auditoría de pagos</span><span>✓ Alertas WhatsApp/Telegram</span>
+    </div>
+    <div style="text-align:center;margin-top:24px">
+      <button class="solid" id="openAdminBtn">Entrar al Panel</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MODAL PERFIL ============ -->
+<div id="profileModal" class="modal" hidden>
+  <div class="modal-box profile-box">
+    <button class="modal-close" data-close-profile>✕</button>
+    <div id="profileBody"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL STORY ============ -->
+<div id="storyModal" class="modal" hidden>
+  <div class="modal-box story-box">
+    <button class="modal-close" data-close-story>✕</button>
+    <div id="storyBody"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL AUTH (login / registro) ============ -->
+<div id="authModal" class="modal" hidden>
+  <div class="modal-box auth-box">
+    <button class="modal-close" data-close-auth>✕</button>
+    <h3 id="authTitle">Iniciar sesión</h3>
+    <form id="authForm" class="auth-form">
+      <input type="email" id="authEmail" placeholder="Correo" required />
+      <input type="password" id="authPass" placeholder="Contraseña" required />
+      <button type="submit" class="solid full">Continuar</button>
+    </form>
+    <p class="auth-note">Las modelos inician sesión tras registrarse y pagar su plan. El backend con JWT se activa al desplegar.</p>
+  </div>
+</div>
+
+<!-- ============ MODAL REGISTRO 3 PASOS ============ -->
+<div id="registerModal" class="modal" hidden>
+  <div class="modal-box register-box">
+    <button class="modal-close" data-close-register>✕</button>
+    <h3>Registro de modelo · 3 pasos</h3>
+    <div class="steps-bar">
+      <span class="step-dot active" data-step="1">1</span>
+      <span class="step-dot" data-step="2">2</span>
+      <span class="step-dot" data-step="3">3</span>
+    </div>
+    <form id="registerForm">
+      <!-- PASO 1 -->
+      <div class="rstep" data-step="1">
+        <label>Correo de cuenta</label>
+        <input type="email" name="email" placeholder="tu@correo.com" required />
+        <label>Teléfono de recuperación</label>
+        <input type="tel" name="phone" placeholder="+1 809 ..." required />
+        <label>Contraseña</label>
+        <input type="password" name="password" placeholder="••••••••" required />
+      </div>
+      <!-- PASO 2 -->
+      <div class="rstep" data-step="2" hidden>
+        <label>Nombre artístico</label>
+        <input type="text" name="stage_name" placeholder="Ej. Orejita" required />
+        <div class="row2">
+          <div><label>Edad</label><input type="number" name="age" min="18" max="60" required /></div>
+          <div><label>Altura (cm)</label><input type="number" name="height_cm" required /></div>
+        </div>
+        <div class="row2">
+          <div><label>Ciudad</label><input type="text" name="city" value="Santo Domingo" required /></div>
+          <div><label>Zona</label><input type="text" name="zone" placeholder="Piantini" required /></div>
+        </div>
+        <label>Tarifa por hora (USD)</label>
+        <input type="number" name="rate_per_hour" required />
+        <label>Servicios (separados por coma)</label>
+        <input type="text" name="services" placeholder="Compania, Cena, Viajes" required />
+        <label>Fotos (pega hasta 3 URLs de imagen)</label>
+        <input type="url" name="photo1" placeholder="https://..." />
+        <input type="url" name="photo2" placeholder="https://..." />
+        <input type="url" name="photo3" placeholder="https://..." />
+      </div>
+      <!-- PASO 3 KYC -->
+      <div class="rstep" data-step="3" hidden>
+        <p class="kyc-note">Verificación de identidad (KYC). Sube tu documento y una selfie con el código que te generemos.</p>
+        <div class="kyc-code" id="kycCode">ORE-<span id="kycNum">0000</span></div>
+        <label>Documento oficial (URL de imagen)</label>
+        <input type="url" name="doc_url" placeholder="https://..." required />
+        <label>Selfie sosteniendo el código (URL de imagen)</label>
+        <input type="url" name="selfie_url" placeholder="https://..." required />
+      </div>
+      <div class="rstep-nav">
+        <button type="button" class="ghost" id="rPrev" hidden>← Atrás</button>
+        <button type="button" class="solid" id="rNext">Siguiente →</button>
+        <button type="submit" class="solid" id="rSubmit" hidden>Finalizar registro</button>
+      </div>
+      <p class="auth-note" id="registerMsg"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ MODAL PAGO / SUSCRIPCION ============ -->
+<div id="payModal" class="modal" hidden>
+  <div class="modal-box pay-box">
+    <button class="modal-close" data-close-pay>✕</button>
+    <h3 id="payTitle">Suscribirse</h3>
+    <div id="payBody"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL PANEL ADMIN ============ -->
+<div id="adminModal" class="modal" hidden>
+  <div class="modal-box admin-panel-box">
+    <button class="modal-close" data-close-admin>✕</button>
+    <h3>Panel de Agencia · Orejita Sexy</h3>
+    <div id="adminLogin" class="auth-form">
+      <input type="password" id="adminPass" placeholder="Clave de administrador" />
+      <button class="solid full" id="adminLoginBtn">Entrar</button>
+      <p class="auth-note">Clave demo: <b>orejita2024</b>. En producción se conecta al backend.</p>
+    </div>
+    <div id="adminDash" hidden>
+      <div class="admin-metrics" id="adminMetrics"></div>
+      <h4>Suscripciones pendientes</h4>
+      <div id="adminPendingSubs" class="admin-list"></div>
+      <h4>Verificaciones KYC pendientes</h4>
+      <div id="adminPendingKyc" class="admin-list"></div>
+      <button class="ghost full" id="adminLogout">Cerrar sesión</button>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span class="brand">Orejita<span>Sexy</span></span>
+    <p>Solo mayores de 18 años. Contenido de catálogo y compañía. República Dominicana.</p>
+    <p class="foot-mini">Demo técnica. Sin afiliación con marcas mencionadas.</p>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/register.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
