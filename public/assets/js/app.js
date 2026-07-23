@@ -220,6 +220,78 @@ function observeReveal(){
   $$('.reveal:not(.in)').forEach(el=>io.observe(el));
 }
 
+// ---------- PLANES -> MODAL DE PAGO ----------
+function openPay(planName){
+  const plan = DATA.plans.find(p=>p.name===planName);
+  if(!plan) return;
+  const cfg = window.OREJITA_CONFIG || {};
+  $('#payTitle').textContent = `Suscribirte al plan ${plan.name}`;
+  const hasStripe = cfg.STRIPE_PUBLISHABLE && cfg.STRIPE_PUBLISHABLE.length>0;
+  const hasPaypal = cfg.PAYPAL_CLIENT_ID && cfg.PAYPAL_CLIENT_ID.length>0;
+  $('#payBody').innerHTML = `
+    <div class="pay-plan">
+      <div class="pay-price">$${plan.price}<small>/${plan.period}</small></div>
+      <ul class="plan-feat">${plan.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+    </div>
+    <div class="pay-methods">
+      <p class="pay-label">Elige método de pago:</p>
+      ${hasStripe?`<button class="pay-btn stripe" data-m="stripe">💳 Pagar con tarjeta (Stripe)</button>`:''}
+      ${hasPaypal?`<button class="pay-btn paypal" data-m="paypal">🅿️ PayPal</button>`:''}
+      <button class="pay-btn bank" data-m="bank">🏦 Transferencia bancaria (manual)</button>
+    </div>
+    <div id="paySteps"></div>
+    <p class="auth-note">${hasStripe||hasPaypal?'Pago por tarjeta/PayPal disponible. ':'Pago por tarjeta aún no configurado. '}La transferencia funciona ya mismo.</p>`;
+  // handlers
+  $$('.pay-btn', $('#payBody')).forEach(b=>b.onclick=()=>handlePay(b.dataset.m, plan));
+  showModal('#payModal');
+}
+
+function handlePay(method, plan){
+  const cfg = window.OREJITA_CONFIG || {};
+  const steps = $('#paySteps');
+  if(method==='stripe'){
+    steps.innerHTML = `<p class="pay-ok">Redirigiendo a Stripe Checkout… (requiere llave pk_live de Stripe)</p>`;
+    // En producción: window.location = API_BASE + '/checkout/stripe?plan='+plan.name
+  } else if(method==='paypal'){
+    steps.innerHTML = `<p class="pay-ok">Abriendo PayPal… (requiere Client ID de PayPal)</p>`;
+  } else if(method==='bank'){
+    const b = cfg.BANK || {};
+    steps.innerHTML = `
+      <div class="bank-box">
+        <h4>Transferencia a:</h4>
+        <p><b>Banco:</b> ${b.banco||'BanReservas'}</p>
+        <p><b>Cuenta:</b> ${b.cuenta||'0000-0000-0000'}</p>
+        <p><b>Titular:</b> ${b.titular||'Orejita Sexy SRL'}</p>
+        <p><b>Monto:</b> $${plan.price} / ${plan.period}</p>
+        <a class="solid full" href="${b.comprobante||'#'}">📤 Enviar comprobante por WhatsApp</a>
+        <p class="auth-note">Tu perfil se activa tras validar el comprobante (aprox. 2h en horario laboral).</p>
+      </div>`;
+  }
+}
+
+// ---------- KYC ----------
+function openKyc(){
+  // genera codigo
+  const num = Math.floor(1000+Math.random()*9000);
+  const code = 'ORE-'+num;
+  sessionStorage.setItem('ore_kyc_code', code);
+  // abre registro en paso 3
+  if($('#registerModal').hidden) openRegister();
+  setTimeout(()=>{ gotoStep(3); $('#kycNum').textContent = num; }, 300);
+}
+
+// ---------- BOTON: PLANES ----------
+$$('.plan .solid').forEach(b=>{ if(!b.dataset.bound){ b.dataset.bound='1'; b.onclick=()=>openPay(b.closest('.plan').querySelector('.plan-name').textContent.trim()); } });
+
+// ---------- BOTONES GLOBALES ----------
+$('#loginBtn').onclick = () => openAuth('Iniciar sesión');
+$('#registerBtn').onclick = () => openRegister();
+$('#startKycBtn').onclick = () => openKyc();
+$('#openAdminBtn').onclick = () => showModal('#adminModal');
+$('#authForm').onsubmit = e => { e.preventDefault(); closeModals(); };
+$$('[data-close-profile],[data-close-story],[data-close-auth],[data-close-register],[data-close-pay],[data-close-admin]')
+  .forEach(b=>b.onclick=closeModals);
+
 // ---------- INIT ----------
 initAgeGate();
 loadData();
