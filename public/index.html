@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>SKOKA · Directorio Premium de Acompañantes de Lujo · RD</title>
+<meta name="description" content="Plataforma premium de directorio de modelaje independiente y acompañantes de lujo en República Dominicana. Verificación 18+." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-theme="dark">
+
+<!-- ============ AGE GATE ============ -->
+<div id="ageGate" class="age-gate">
+  <div class="age-card">
+    <div class="age-logo">SKOKA<span>°</span></div>
+    <h1>Acceso exclusivo · 18+</h1>
+    <p class="age-sub">Este sitio contiene contenido para adultos y está reservado únicamente para mayores de edad. Al continuar confirmas que tienes 18 años o más y aceptas nuestros Términos y Política de Privacidad.</p>
+    <div class="age-btns">
+      <button id="ageYes" class="btn-age yes">✓ Tengo 18+ años</button>
+      <button id="ageNo" class="btn-age no">✕ Tengo menos de 18</button>
+    </div>
+    <p class="age-foot">República Dominicana · Directorio de compañía premium</p>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">SKOKA<span>°</span></a>
+    <nav class="nav-links">
+      <a href="#perfiles">Perfiles</a>
+      <a href="#planes">Planes</a>
+      <a href="#verificacion">Verificación</a>
+      <a href="#admin">Agencia</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="ghost" id="loginBtn">Iniciar sesión</button>
+      <button class="solid" id="registerBtn">Soy modelo</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="eyebrow">REPÚBLICA DOMINICANA · LUJO & DISCRECIÓN</span>
+      <h1 class="hero-title">El directorio más <em>exclusivo</em><br/>de acompañantes de lujo</h1>
+      <p class="hero-sub">Perfiles verificados, disponibilidad en vivo y una experiencia inmersiva pensada para el máximo nivel. 100% gratis para explorar.</p>
+      <div class="hero-search">
+        <input id="heroSearch" type="text" placeholder="🔎 Busca por nombre, zona o servicio…" />
+        <button id="heroSearchBtn">Explorar</button>
+      </div>
+      <div class="hero-stats">
+        <div><b id="statCount">—</b><span>Modelos activas</span></div>
+        <div><b id="statVerified">—</b><span>Verificadas</span></div>
+        <div><b>24/7</b><span>Disponibilidad</span></div>
+      </div>
+    </div>
+    <div class="hero-float">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+  </section>
+
+  <!-- ============ STORIES ============ -->
+  <section class="stories-wrap">
+    <h2 class="sec-title">Estado en vivo <span>· Historias</span></h2>
+    <div class="stories" id="stories"></div>
+  </section>
+
+  <!-- ============ FILTROS + PERFILES ============ -->
+  <section class="profiles" id="perfiles">
+    <div class="profiles-head">
+      <h2 class="sec-title left">Directorio <span>· <b id="resultCount">0</b> perfiles</span></h2>
+      <div class="filters">
+        <button class="chip active" data-filter="all">Todas</button>
+        <button class="chip" data-filter="available">● Disponible ahora</button>
+        <button class="chip" data-filter="verified">✔ Verificadas</button>
+        <button class="chip" data-filter="boosted">★ Destacadas</button>
+        <select id="sortBy">
+          <option value="boosted">Orden: Destacadas</option>
+          <option value="rating">Mejor valoradas</option>
+          <option value="rate_asc">Tarifa: menor</option>
+          <option value="rate_desc">Tarifa: mayor</option>
+          <option value="age_asc">Edad: menor</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="emptyMsg" hidden>Sin resultados para este filtro. Prueba con “Todas”.</p>
+  </section>
+
+  <!-- ============ PLANES ============ -->
+  <section class="plans" id="planes">
+    <h2 class="sec-title center">Planes para modelos <span>· SaaS configurable</span></h2>
+    <p class="sec-desc">Suscripción dinámica gestionada desde el Panel de Administración. Sin tocar código.</p>
+    <div class="plan-grid" id="planGrid"></div>
+  </section>
+
+  <!-- ============ VERIFICACION ============ -->
+  <section class="verify" id="verificacion">
+    <div class="verify-card">
+      <div class="verify-badge">✔</div>
+      <h2>Verificación de identidad (KYC)</h2>
+      <p>Las modelos con insignia <b>Verificada</b> suben en el posicionamiento y generan mayor confianza. El proceso es en 3 pasos y 100% confidencial.</p>
+      <ol class="verify-steps">
+        <li><b>1.</b> Documento oficial (cédula/pasaporte)</li>
+        <li><b>2.</b> Selfie sosteniendo un código en tiempo real</li>
+        <li><b>3.</b> Revisión humana por el equipo de agencia → insignia ✔</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN / AGENCIA ============ -->
+  <section class="admin" id="admin">
+    <h2 class="sec-title center">Panel de Agencia <span>· Backoffice</span></h2>
+    <div class="admin-grid">
+      <div class="admin-stat"><b>Ingresos</b><span id="admRevenue">$0</span></div>
+      <div class="admin-stat"><b>Suscripciones activas</b><span id="admSubs">0</span></div>
+      <div class="admin-stat"><b>Perfiles por verificar</b><span id="admPending">0</span></div>
+      <div class="admin-stat"><b>Nuevos registros</b><span id="admNew">0</span></div>
+    </div>
+    <div class="admin-feats">
+      <span>✓ Gestión de planes</span><span>✓ Suspensión / baneo</span><span>✓ Banners</span><span>✓ Auditoría de pagos</span><span>✓ Alertas WhatsApp/Telegram</span>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MODAL PERFIL ============ -->
+<div id="profileModal" class="modal" hidden>
+  <div class="modal-box profile-box">
+    <button class="modal-close" data-close-profile>✕</button>
+    <div id="profileBody"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL STORY ============ -->
+<div id="storyModal" class="modal" hidden>
+  <div class="modal-box story-box">
+    <button class="modal-close" data-close-story>✕</button>
+    <div id="storyBody"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL LOGIN/REGISTER (mock) ============ -->
+<div id="authModal" class="modal" hidden>
+  <div class="modal-box auth-box">
+    <button class="modal-close" data-close-auth>✕</button>
+    <h3 id="authTitle">Iniciar sesión</h3>
+    <form id="authForm" class="auth-form">
+      <input type="email" placeholder="Correo" required />
+      <input type="password" placeholder="Contraseña" required />
+      <button type="submit" class="solid full">Continuar</button>
+    </form>
+    <p class="auth-note">Demo de interfaz. El backend con JWT, KYC y pasarelas se construye en la fase 2.</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span class="brand">SKOKA<span>°</span></span>
+    <p>Solo mayores de 18 años. Contenido de catálogo y compañía. República Dominicana.</p>
+    <p class="foot-mini">Demo técnica inspirada en el prompt de arquitectura proporcionado. Sin afiliación con marcas mencionadas.</p>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

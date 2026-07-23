@@ -1,0 +1,9 @@
+{
+  "name": "skoka-directory",
+  "version": "1.0.0",
+  "description": "SKOKA - Directorio premium de acompañantes de lujo (RD). Demo tecnica.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": "20.x" },
+  "license": "UNLICENSED"
+}
